@@ -1,1 +1,1444 @@
-# vienna2027
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פריז ויורודיסני - חגיגת בת המצווה</title>
+
+<style>
+  :root {
+    --paper: #F5F1F9;
+    --card: #FFFFFF;
+    --ink: #241E3D;
+    --ink-soft: #6B5F82;
+    --forest: #3B5BA6;
+    --forest-dark: #1E2A5E;
+    --clay: #E85D9E;
+    --line: #E3DCEC;
+    --veg: #4C7A3D;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: var(--forest-dark);
+    color: #F5F1F9;
+    padding: 28px 20px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(135deg, var(--clay) 0 6px, transparent 6px 12px);
+  }
+
+  header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #C7BEE0;
+  }
+
+  header .badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--clay);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 14px;
+  }
+
+  /* ===== ניווט ראשי ===== */
+  .main-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 16px 16px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-tab-btn {
+    flex: 0 0 auto;
+    background: var(--card);
+    border: 1.5px solid var(--forest);
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--forest);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .main-tab-btn.active {
+    background: var(--forest);
+    color: #fff;
+  }
+
+  .main-panel { display: none; padding: 18px 16px; }
+  .main-panel.active { display: block; }
+
+  /* ===== ניווט בין הימים (טאבים) ===== */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 0 0 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+  }
+
+  .day-panel { display: block; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px dashed var(--line); }
+  .day-panel:last-child { border-bottom: none; }
+
+  .day-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .day-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    background: #FCE9F1;
+    border-right: 3px solid var(--clay);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+
+  /* ===== כרטיס תחנה בודדת ===== */
+  .stop {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .stop-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--clay);
+    margin-bottom: 4px;
+  }
+
+  .stop-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .stop-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* "חותמת" תחבורה - בהשראת חותמת דרכון */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid var(--forest);
+    color: var(--forest);
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    transform: rotate(-2deg);
+    background: rgba(47,82,51,0.06);
+  }
+
+  .stamp.veg {
+    border-color: var(--veg);
+    color: var(--veg);
+    background: rgba(76,122,61,0.08);
+    transform: rotate(1.5deg);
+  }
+
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--forest);
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .waze-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #33CCFF;
+    color: #0A2E3D !important;
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ===== כרטיס מלון ===== */
+  .hotel-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .hotel-card h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--forest-dark);
+    margin-bottom: 8px;
+  }
+
+  .hotel-card ul {
+    margin: 8px 0 10px 0;
+    padding-right: 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .hotel-card li { margin-bottom: 4px; }
+
+  .pick-tag {
+    display: inline-block;
+    background: var(--forest);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  /* ===== קטגוריית מסעדות ===== */
+  .cat-title {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--forest-dark);
+    margin: 20px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .cat-title:first-child { margin-top: 0; }
+
+  .hop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -6px 6px 14px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-right: 2px dotted var(--line);
+  }
+
+  .hop a {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--forest);
+  }
+
+  .transit-step {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .transit-step .stop-time { color: var(--forest); }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 24px 16px 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🗼 פריז + יורודיסני 2027 🎢</h1>
+  <p>18-24.3.27 · טיול משפחתי</p>
+  <span class="badge">🎉 לכבוד חגיגת בת המצווה</span>
+</header>
+
+<div class="main-tabs" id="mainTabs">
+  <button class="main-tab-btn active" data-main="itinerary">🗓️ טיול</button>
+  <button class="main-tab-btn" data-main="hotels">🏨 מלונות</button>
+  <button class="main-tab-btn" data-main="transit">🚇 תחבורה</button>
+  <button class="main-tab-btn" data-main="food">🍽️ מסעדות</button>
+  <button class="main-tab-btn" data-main="rain">🌧️ יום גשם</button>
+  <button class="main-tab-btn" data-main="extras">✨ אופציות נוספות</button>
+</div>
+
+<!-- ===================== טיול ===================== -->
+<div class="main-panel active" id="panel-itinerary">
+
+  <div class="day-note">
+    📌 תאריכים סופיים לפי הכרטיס בפועל (אל על, אישור YNPRWG): 18-24.3.27 (7 ימים). טיסת הלוך TLV 05:35→CDG 09:45 (בוקר!), טיסת חזור CDG 14:45→TLV 20:10 (צהריים, לא ערב). 6 לילות: 3 לילות פריז (18-21.3) + 3 לילות יורודיסני (21-24.3).
+  </div>
+
+  <div class="tabs" id="dayTabs">
+    <a class="tab-btn" href="#day-1">יום 1</a>
+    <a class="tab-btn" href="#day-2">יום 2</a>
+    <a class="tab-btn" href="#day-3">יום 3</a>
+    <a class="tab-btn" href="#day-4">יום 4</a>
+    <a class="tab-btn" href="#day-5">יום 5</a>
+    <a class="tab-btn" href="#day-6">יום 6</a>
+    <a class="tab-btn" href="#day-7">יום 7</a>
+  </div>
+
+  <!-- יום 1 -->
+  <div class="day-panel" id="day-1">
+    <div class="day-title">יום 1 · חמישי 18.3.27 · טיסה + אחה"צ חופשי בפריז</div>
+
+    <div class="day-note">
+      ✈️ לפי הכרטיס בפועל (אל על, אישור YNPRWG): טיסה TLV 05:35 → CDG 09:45. נוחתים בבוקר מוקדם - יש כמעט יום שלם פנוי!
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">05:35</div>
+      <div class="stop-name">טיסה מישראל → פריז (CDG)</div>
+      <div class="stop-desc">יציאה משדה התעופה בן גוריון בבוקר מוקדם. טיסה ישירה אל על, כ-5 שעות טיסה (לפי שעות הכרטיס והפרש של שעה בין המדינות). חשוב: להגיע לנתב"ג לפחות 3 שעות מראש בגלל שעת הבוקר המוקדמת. טיפ בצ'ק-אין: לבקש "מנת ילדים" (ובד"כ גם ערכת פעילות - לוח ציור/מדבקות) - עוזר מאוד להעביר את הטיסה עם ילדים.</div>
+      <div class="badge-row">
+        <span class="stamp">✈️ LY325</span>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">09:45</div>
+      <div class="stop-name">נחיתה ב-CDG → מלון בברסי</div>
+      <div class="stop-desc">איך יוצאים משדה התעופה שארל דה גול: אחרי הנחיתה ופסי הבידוק, לעקוב אחרי שילוט "RER" בטרמינל (טרמינל 2 - יש תחנת רכבת ממש מתחת לטרמינל, לא צריך הסעה). לוקחים RER B בכיוון פריז עד תחנת Châtelet-Les Halles, שם עוברים רציף (באותו מתחם, בלי לצאת החוצה) ל-RER A מזרחה, יורדים תחנה אחת ב-Gare de Lyon. סה"כ כ-45-55 דקות, כרטיס שדה תעופה לפי מחירון 2026 של Île-de-France Mobilités: €14 מבוגר, €7 מוזל (מגיל 4 ועד יום ההולדת ה-10; מיום ההולדת ה-10 משלמים מחיר מלא) - לאמת מחירון 2027. מ-Gare de Lyon ממשיכים במטרו 14 שתי תחנות עד Cour Saint-Émilion, ליד המלון.</div>
+      <div class="badge-row">
+        <span class="stamp">🚆 RER B+A</span>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&origin=Charles+de+Gaulle+Airport&destination=Gare+de+Lyon+Paris&travelmode=transit" target="_blank">📍 מסלול מלא</a>
+        <a class="map-btn" href="https://www.iledefrance-mobilites.fr/" target="_blank">🎟️ כרטיסים - Ile-de-France Mobilités</a>
+      </div>
+    </div>
+
+    <div class="hop">🚇 מ-Gare de Lyon למלון: מטרו 14, שתי תחנות עד Cour Saint-Émilion (כ-5 דק' נסיעה). ברגל כ-25-30 דק', כ-2 ק"מ (הערכה - לא מאומת) · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare+de+Lyon+Paris&amp;destination=Adagio+Paris+Bercy+Village&amp;travelmode=transit" target="_blank">מסלול</a></div>
+
+    <div class="stop">
+      <div class="stop-time">~11:00</div>
+      <div class="stop-name">צ'ק-אין - Adagio Bercy Village</div>
+      <div class="stop-desc">צ'ק-אין רשמי בד"כ רק מ-15:00, אבל שווה לבקש צ'ק-אין מוקדם או להפקיד מזוודות בקבלה כדי לצאת חופשיים לסייר.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Adagio+Paris+Bercy+Village" target="_blank">📍 מפה</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">אחה"צ</div>
+      <div class="stop-name">סיור קליל בשכונה - Bercy Village ופארק ברסי</div>
+      <div class="stop-desc">אחרי לילה בלי שינה מלא, כדאי משהו קליל ולא תובעני: הליכה ב-Bercy Village (Cour Saint-Émilion, צמוד למלון) ובפארק דה ברסי, בלי לחץ. שוק Marché d'Aligre לא מתאים לאחה"צ הזה: השוק הפתוח פועל ג'-ו' 07:30-13:30 ושבת-ראשון עד 14:30 (לפי paris.fr), והוא כ-25 דק' הליכה מהמלון (הערכה). שומרים כוח לימים הכבדים יותר.<br>🚶 מהמלון הליכה - אין צורך בתחבורה ציבורית.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Parc+de+Bercy+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Parc+de+Bercy+Paris&amp;travelmode=walking" target="_blank">🚶 הליכה מהמלון</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">לפני הארוחה</div>
+      <div class="stop-name">🧁 מתוק במארה - Brigat' / REŸS <span class="act-optional">אופציה</span></div>
+      <div class="stop-desc">Brigat' - פטיסרי ב-6 Rue du Pas de la Mule, דקת הליכה מ-Chez Janou (4.7, 1,417 ביקורות; חמישי עד 20:00). REŸS - גלידה ב-4 Rue du Bourg Tibourg (4.7, 1,579 ביקורות; חמישי 12:30-19:00). מתאים אם מגיעים למארה כחצי שעה לפני ההזמנה. דירוגים ושעות לפי Google Maps, נבדק 10.11.26.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Brigat%27&amp;query_place_id=ChIJtcc54wht5kcR_KzUj-RgS44" target="_blank">📍 Brigat'</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=REŸS+-+Glaces+Eternelles&amp;query_place_id=ChIJyy3MiBhv5kcRcwxdblKLf-s" target="_blank">📍 REŸS</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">ערב</div>
+      <div class="stop-name">🍽️ ארוחת ערב - Chez Janou (המארה)</div>
+      <div class="stop-desc">Chez Janou, 2 Rue Roger Verlomme (רובע 3): ביסטרו פרובנסלי תוסס, מפורסם במוס השוקולד שמוגש בקערה גדולה לשירות עצמי. ערב 19:00-23:30 - אחרי טיסת לילה כדאי להזמין מוקדם, ל-19:00, ולחזור לישון. מחירים לפי Gault&amp;Millau 2026: ראשונות €12, עיקריות €20-24, קינוחים €9. הזמנה בטלפון +33 1 42 72 28 41. דירוג גולשים - לא אומת.<br>🚇 מהמלון כ-20-25 דק' במטרו (הערכה - מסלול מדויק בכפתור); קרוב לתחנת Chemin Vert (מטרו 8). ⏰ נקודת החלטה ב-17:00: אם כולם עייפים - מבטלים את ההזמנה בטלפון ואוכלים ליד המלון, בלי להתלבט. חלופות צמודות למלון: L'Atelier Artisan Crêpier (קרפים, 32 Cour Saint-Émilion; 4.6, 7,256 ביקורות; פתוח עד 24:00 בחמישי-שישי; טל' +33 1 44 67 01 16), L'Auberge Aveyronnaise (צרפתי מסורתי, 40 Rue Gabriel Lamé; 4.5, 4,841 ביקורות; 19:00-23:00, סגור בראשון; טל' +33 1 43 40 12 24), Petit Bao (באו ונודלס, 58 Cour Saint-Émilion; 4.9, 2,255 ביקורות; עד 22:30 בחמישי, 23:00 בשישי). דירוגים ושעות לפי Google Maps, נבדק 10.11.26.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://waze.com/ul?q=Chez+Janou+2+Rue+Roger+Verlomme+Paris" target="_blank">🚗 וויז</a>
+        <a class="map-btn" href="https://maps.google.com/?q=Chez+Janou+Paris" target="_blank">📍 מפה</a>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Chez+Janou+2+Rue+Roger+Verlomme+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון למסעדה</a>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Chez+Janou+2+Rue+Roger+Verlomme+Paris&amp;destination=Adagio+Paris+Bercy+Village&amp;travelmode=transit" target="_blank">🚇 חזרה למלון</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Atelier+Artisan+Crêpier+Bercy&amp;query_place_id=ChIJa8MBHvZz5kcRG7rEWTJfAtE" target="_blank">📍 Crêpier</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Auberge+Aveyronnaise&amp;query_place_id=ChIJzVfH3T9y5kcRtfqsXHXOkvQ" target="_blank">📍 Auberge Aveyronnaise</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Petit+Bao+Bercy&amp;query_place_id=ChIJJabnhWBz5kcR_EQFRRlbyas" target="_blank">📍 Petit Bao</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- יום 2 -->
+  <div class="day-panel" id="day-2">
+    <div class="day-title">יום 2 · שישי 19.3.27 · לובר + אייפל + שיט</div>
+
+    <div class="day-note">
+      יום עמוס (4 עצירות) - הלובר מקוצר בכוונה ל-2 שעות כדי שיישאר זמן ואנרגיה לשער הניצחון, לאייפל ולשיט בערב. בשער הניצחון מומלצת האפשרות הקצרה (תמונה מלמטה), כדי לא להעמיס. בונוס: יום שישי = פתיחה מאוחרת בלובר עד 21:00 (כניסה אחרונה שעה לפני הסגירה, לפי אתר הלובר).
+    </div>
+
+    <div class="hop">🚇 מטרו 14 ישיר מ-Cour Saint-Émilion ל-Pyramides, ומשם כמה דקות הליכה (זמן כולל - בכפתור) · <a href="https://www.google.com/maps/dir/?api=1&origin=Adagio+Paris+Bercy+Village&destination=Louvre+Museum&travelmode=transit" target="_blank">מסלול תחבורה ציבורית</a></div>
+
+    <div class="stop">
+      <div class="stop-time">בוקר</div>
+      <div class="stop-name">מוזיאון הלובר (מסלול מקוצר)</div>
+      <div class="stop-desc">פתוח כל השבוע חוץ מיום ג'. מחיר מבוגר (לא-אזרח אירופה) 32€, מתחת לגיל 18 חינם. מומלץ מאוד להזמין סלוט זמן מראש, גם לכניסה חינם של הילדים (לפי אתר הלובר: מומלץ, לא חובה). ילדים: להביא תעודה מזהה. 💡 עם הילדים כדאי לשקול סיור "ציד אוצרות" משפחתי מודרך (כ-2 שעות, חוברת פעילות לפי גיל 3-6 או 7-12, מדורג 4.7-4.9 כוכבים).<br>🚇 מהמלון: קו מטרו 14 ישיר לתחנת Pyramides (ליד הלובר); לחלופין קו 1 מ-Gare de Lyon עד Palais Royal–Musée du Louvre. מסלול חי עם זמנים - בכפתור.</div>
+      <div class="badge-row">
+        <span class="stamp">🚇 מטרו</span>
+        <a class="map-btn" href="https://maps.google.com/?q=Louvre+Museum" target="_blank">📍 מפה</a>
+        <a class="map-btn" href="https://ticket.louvre.fr/en" target="_blank">🎟️ הזמנה רשמית</a>
+        <a class="map-btn" href="https://www.louvre.co.il/" target="_blank">🔗 מידע בעברית</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Louvre+Museum+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">אחרי הלובר</div>
+      <div class="stop-name">🥐 מאפה ומקרונים - OH La La C BON / Pierre Hermé <span class="act-optional">אופציה</span></div>
+      <div class="stop-desc">OH La La C BON - מאפייה ב-178 Rue de Rivoli, מול הלובר (4.5, 604 ביקורות; שישי 08:30-22:00) - טוב גם לכריכים לצהריים בטווילרי. Pierre Hermé - מקרונים ב-4 Rue Cambon, בקצה הטווילרי (4.4, 961 ביקורות; שישי 10:00-20:00). דירוגים ושעות לפי Google Maps, נבדק 10.11.26.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=OH+La+La+C+BON&amp;query_place_id=ChIJXZfJIQhv5kcR0NZVJeN2XJ4" target="_blank">📍 OH La La C BON</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pierre+Hermé&amp;query_place_id=ChIJcdFgeS1u5kcRQx_5AwD2hSw" target="_blank">📍 Pierre Hermé</a>
+      </div>
+    </div>
+
+    <div class="hop">🚶 ~3 דק' הליכה · <a href="https://www.google.com/maps/dir/?api=1&origin=Louvre+Museum&destination=Jardin+des+Tuileries&travelmode=walking" target="_blank">מסלול הליכה</a></div>
+
+    <div class="stop">
+      <div class="stop-time">צהריים</div>
+      <div class="stop-name">🎈 הפסקת ילדים - גני הטווילרי</div>
+      <div class="stop-desc">ממש ליד הלובר - טרמפולינות, סירות צעצוע להשכרה, מתקני משחקים ומרחב פתוח לרוץ בו. כניסה לגן חינם, המתקנים בתשלום קטן. גם ארוחת צהריים קלה כאן.<br>🚶 הליכה מהלובר, כמה דקות.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Jardin+des+Tuileries" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Louvre+Museum+Paris&amp;destination=Jardin+des+Tuileries+Paris&amp;travelmode=walking" target="_blank">🚶 הליכה מהלובר</a>
+      </div>
+    </div>
+
+    <div class="hop">🚇 מטרו 1 מתחנת Tuileries (או Concorde) ישיר ל-Charles de Gaulle–Étoile, כ-10 דק' נסיעה (הערכה) · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Jardin+des+Tuileries+Paris&amp;destination=Arc+de+Triomphe+Paris&amp;travelmode=transit" target="_blank">מסלול תחבורה ציבורית</a></div>
+
+    <div class="stop">
+      <div class="stop-time">אחה"צ מוקדם</div>
+      <div class="stop-name">🏛️ שער הניצחון (Arc de Triomphe)</div>
+      <div class="stop-desc">נמצא בדיוק בדרך מהטווילרי לאייפל, בקצה השאנז אליזה. מגיעים לשער רק דרך המעבר התת-קרקעי - לא חוצים את הכיכר, התנועה בה מסוכנת. אפשרות קצרה (כ-20 דק'): תמונה מלמטה וקבר החייל האלמוני. אפשרות ארוכה (כשעה): עלייה לגג, עם נוף לשאנז אליזה ולאייפל.<br>⚠️ לגג עולים ב-284 מדרגות - לפי tarifs.org (31.10.26) המעלית מושבתת לשיפוץ. לשקול לפי מצב הרגליים, במיוחד ביום הליכה ארוך כזה.<br>שעות (אוק'-מרץ, לפי offi.fr): 10:00-22:30, כניסה אחרונה 45 דק' לפני הסגירה. מחיר מבוגר: €16 לפי offi.fr, €22 לפי tarifs.org - לא אומת, לבדוק באתר הרשמי. חינם: מתחת לגיל 18, ובעלי תעודת נכה (לפי tarifs.org, כולל מלווה אחד) - לא אומת אם תעודה ישראלית מתקבלת.<br>🚇 תחנת Charles de Gaulle–Étoile (מטרו 1, 2, 6).</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Arc+de+Triomphe+Paris" target="_blank">📍 מפה</a>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Jardin+des+Tuileries+Paris&amp;destination=Arc+de+Triomphe+Paris&amp;travelmode=transit" target="_blank">🚇 מהטווילרי</a>
+        <a class="map-btn" href="https://www.paris-arc-de-triomphe.fr/" target="_blank">🔗 אתר רשמי</a>
+      </div>
+    </div>
+
+    <div class="hop">🚇 מטרו 6 מ-Charles de Gaulle–Étoile לתחנת Trocadéro (3 תחנות), משם תצפית מרחבת טרוקדרו והליכה מעל הגשר לאייפל, כ-10 דק' (הערכה) · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Arc+de+Triomphe+Paris&amp;destination=Trocadero+Paris&amp;travelmode=transit" target="_blank">מסלול תחבורה ציבורית</a></div>
+
+    <div class="stop">
+      <div class="stop-time">אחה"צ</div>
+      <div class="stop-name">מגדל אייפל + טרוקדרו</div>
+      <div class="stop-desc">שעות (עונה רגילה, ספט-יוני): מעלית 09:30-23:00 (כניסה אחרונה 22:30), מדרגות עד 23:45. מחירים מ-11.1.2027 (לפי tarifs.org, על בסיס המחירון הרשמי - לאמת באתר הרשמי): פסגה במעלית €37.70 מבוגר / €18.90 גילאי 12-24 / €9.40 גילאי 4-11; קומה 2 במעלית €24.10 / €12.10 / €6.20; קומה 2 במדרגות €15.20 מבוגר / €4.00 ילד. תעריף נכה (עם תעודה אישית) זהה לתעריף 4-11, לבעל התעודה ולמלווה אחד - לא אומת אם תעודה ישראלית מתקבלת. 💡 סדר מומלץ: להזמין את סלוט האייפל לאחה"צ המאוחרות, ומיד אחריו לעלות לשיט שיוצא מרגלי המגדל - השיט הוא גם מנוחה לרגליים. אם הילדים עייפים, מוותרים על הפסגה ומסתפקים בקומה 2 או בתצפית מטרוקדרו. 💡 טיפ: בכל שעה עגולה בערב המגדל "מנצנץ" (אפקט אורות) למשך כ-5 דקות - לא לפספס אם נשארים באזור בשעת חושך.<br>🚇 תחנות קרובות: RER C - Champ de Mars-Tour Eiffel, מטרו 6 - Bir-Hakeim, מטרו 9 - Trocadéro, מטרו 8 - École Militaire. מסלול חי משער הניצחון - בכפתור.</div>
+      <div class="badge-row">
+        <span class="stamp">🚇 מטרו</span>
+        <a class="map-btn" href="https://maps.google.com/?q=Eiffel+Tower" target="_blank">📍 מפה</a>
+        <a class="map-btn" href="https://ticket.toureiffel.paris/en" target="_blank">🎟️ הזמנה רשמית</a>
+        <a class="map-btn" href="https://www.eiffeltower.co.il/" target="_blank">🔗 מידע בעברית</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Arc+de+Triomphe+Paris&amp;destination=Eiffel+Tower+Paris&amp;travelmode=transit" target="_blank">🚇 משער הניצחון</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">לפני השיט</div>
+      <div class="stop-name">🍦 גלידה ופטיסרי ליד האייפל - Glaces Moustache / Matthieu Pauline <span class="act-optional">אופציה</span></div>
+      <div class="stop-desc">Glaces Moustache - גלידה ב-44 Av. de la Bourdonnais, בין המגדל לרציף השיט (4.6, 523 ביקורות; שישי 12:00-20:30). La Pâtisserie Matthieu Pauline - פטיסרי קטן ב-24 Rue Cler (4.9, רק 112 ביקורות; שישי 08:00-19:30). דירוגים ושעות לפי Google Maps, נבדק 10.11.26.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Glaces+Moustache&amp;query_place_id=ChIJ_3DSSehv5kcRA68ejc53ygo" target="_blank">📍 Glaces Moustache</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Pâtisserie+Matthieu+Pauline&amp;query_place_id=ChIJ55hoBgBv5kcRd5GS338HYJ8" target="_blank">📍 Matthieu Pauline</a>
+      </div>
+    </div>
+
+    <div class="hop">🚶 כ-5-10 דק' הליכה לרציף Bateaux Parisiens ב-Port de la Bourdonnais, למרגלות המגדל (הערכה) · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Eiffel+Tower+Paris&amp;destination=Bateaux+Parisiens+Port+de+la+Bourdonnais+Paris&amp;travelmode=walking" target="_blank">מסלול הליכה</a></div>
+
+    <div class="stop">
+      <div class="stop-time">ערב</div>
+      <div class="stop-name">שיט על הסן</div>
+      <div class="stop-desc">שיט תיירותי קלאסי בשקיעה - טוב לילדים אחרי יום הליכה ארוך. הערכה - לא מאומת סופית: כ-15-20€ למבוגר, הנחת ילד. מפעילים מוכרים: Bateaux Parisiens (יש רציף גם ליד האייפל עצמו, פחות הליכה).<br>🚶 הליכה מהמגדל, כמה דקות.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Bateaux+Parisiens+Eiffel+Tower" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Eiffel+Tower+Paris&amp;destination=Bateaux+Parisiens+Port+de+la+Bourdonnais+Paris&amp;travelmode=walking" target="_blank">🚶 הליכה מהמגדל</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">ערב מאוחר</div>
+      <div class="stop-name">🍽️ ארוחת ערב - ליד המלון (Bercy Village)</div>
+      <div class="stop-desc">אחרי השיט חוזרים לכיוון המלון ואוכלים במדרחוב Cour Saint-Émilion, צמוד למלון - בלי מסעדות תיירותיות ליד האייפל ובלי נסיעה נוספת בסוף יום ארוך. מומלצים שם: L'Atelier Artisan Crêpier (קרפים, 32 Cour Saint-Émilion; 4.6, 7,256 ביקורות; פתוח עד 24:00 בחמישי-שישי; טל' +33 1 44 67 01 16), L'Auberge Aveyronnaise (צרפתי מסורתי, 40 Rue Gabriel Lamé; 4.5, 4,841 ביקורות; 19:00-23:00, סגור בראשון; טל' +33 1 43 40 12 24), Petit Bao (באו ונודלס, 58 Cour Saint-Émilion; 4.9, 2,255 ביקורות; עד 22:30 בחמישי, 23:00 בשישי). דירוגים ושעות לפי Google Maps, נבדק 10.11.26.<br>🚇 מהרציף למלון - מסלול מדויק בכפתור.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Bercy+Village+Cour+Saint-Emilion+Paris" target="_blank">📍 מפה</a>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bateaux+Parisiens+Port+de+la+Bourdonnais+Paris&amp;destination=Adagio+Paris+Bercy+Village&amp;travelmode=transit" target="_blank">🚇 מהשיט למלון</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Atelier+Artisan+Crêpier+Bercy&amp;query_place_id=ChIJa8MBHvZz5kcRG7rEWTJfAtE" target="_blank">📍 Crêpier</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Auberge+Aveyronnaise&amp;query_place_id=ChIJzVfH3T9y5kcRtfqsXHXOkvQ" target="_blank">📍 Auberge Aveyronnaise</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Petit+Bao+Bercy&amp;query_place_id=ChIJJabnhWBz5kcR_EQFRRlbyas" target="_blank">📍 Petit Bao</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- יום 3 -->
+  <div class="day-panel" id="day-3">
+    <div class="day-title">יום 3 · שבת 20.3.27 · יום שלם בוורסאי</div>
+
+    <div class="day-note">
+      ✨ ארמון ורסאי - אתר שבאמת "שווה לטוס בשבילו מישראל". ארמון מלכותי ענק, אולם המראות המפורסם, וגנים עצומים עם סירות משוט ו"חוות מארי אנטואנט" עם בעלי חיים אמיתיים - נחשב הפעילות האהובה ביותר על ילדים בביקור.
+      <br><br>⏱️ קצב היום: ורסאי 09:00-16:00, יציאה מהשטח עד 16:30 ולא עד הסגירה ב-17:30, חזרה למלון למנוחה והחלפת בגדים, וארוחת החגיגה ב-20:00. ורסאי הוא יום הליכה ארוך - עדיף לוותר על חלק מהגנים מאשר להגיע לארוחה סחוטים.
+      <br><br>💡 יש חלופה מעניינת ליום הזה - ארמון פונטנבלו, פחות עמוס ולא פחות מרשים. פירוט מלא בטאב "אופציות נוספות".
+    </div>
+
+    <div class="hop">🚆 מטרו 14 תחנה אחת (Cour Saint-Émilion → Bibliothèque François Mitterrand), ושם RER C עד Versailles Château Rive Gauche. סה"כ כ-50-60 דק' (הערכה - לאמת בכפתור) · <a href="https://www.google.com/maps/dir/?api=1&origin=Adagio+Paris+Bercy+Village&destination=Versailles+Chateau+Rive+Gauche&travelmode=transit" target="_blank">מסלול תחבורה ציבורית</a></div>
+
+    <div class="stop">
+      <div class="stop-time">09:00</div>
+      <div class="stop-name">ארמון ורסאי - פנים הארמון</div>
+      <div class="stop-desc">סגור בימי שני (אנחנו ביום שבת - פתוח, אבל שבתות נוטות להיות קצת יותר עמוסות). שעות בעונה הנמוכה (נוב'-מרץ, לפי האתר הרשמי): הארמון 09:00-17:30, טריאנון 12:00-17:30, הגנים 08:00-18:00. עונה נמוכה (מרץ, לפני 1.4): כרטיס פספורט (הכל כלול) 25€ מבוגר, אין כרטיס לארמון בלבד - הפספורט הוא שכולל את הארמון, עם סלוט זמן מוזמן (כרטיס טריאנון בלבד €15). מתחת לגיל 18 חינם! גני הארמון בעונה הנמוכה - כניסה חינם. מומלץ: מדריך שמע לילדים (אנגלית/צרפתית) כלול.<br>🚇 מהמלון: מטרו 14 תחנה אחת ל-Bibliothèque François Mitterrand, ושם RER C לתחנת Versailles Château Rive Gauche (כ-10 דקות הליכה לארמון) - מסלול חי בכפתור. כרטיס Métro-Train-RER רגיל במחיר אחיד: €2.55 לכיוון, €1.30 מוזל לגילאי 4 עד מתחת ל-10 (מחירון 2026).</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Palace+of+Versailles" target="_blank">📍 מפה</a>
+        <a class="map-btn" href="https://en.chateauversailles.fr/plan-your-visit/tickets-and-prices" target="_blank">🎟️ הזמנה רשמית</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Palace+of+Versailles&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">12:00-13:00</div>
+      <div class="stop-name">ארוחת צהריים בשטח</div>
+      <div class="stop-desc">יש קפטריות בתוך השטח, אבל מחירים גבוהים - שווה לשקול פיקניק/כריכים שמביאים מהעיר לגנים.</div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">13:00-16:00</div>
+      <div class="stop-name">הגנים + חוות מארי אנטואנט (Trianon Estate)</div>
+      <div class="stop-desc">זו החוויה שהילדים הכי אוהבים: סירות משוט להשכרה בתעלה הגדולה, הליכה/רכיבה על אופניים בגנים העצומים, וה"חווה" הכפרית של מארי אנטואנט עם בעלי חיים אמיתיים. דומיין טריאנון פתוח מ-12:00. כרטיס הפספורט כולל את זה. הדומיין נסגר ב-17:30, אבל אנחנו יוצאים ממנו עד 16:00. אם הילדים עייפים - מוותרים על חלק מהגנים, לא על המנוחה לפני הארוחה. השכרת הסירות עונתית - לא אומת שהיא פועלת כבר ב-20.3.<br>🚶 בתוך הפארק: הליכה ארוכה, או רכבת תיירים/אופניים (בתשלום, לאמת באתר הארמון).</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Domaine+de+Trianon+Versailles" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Palace+of+Versailles&amp;destination=Domaine+de+Trianon+Versailles&amp;travelmode=walking" target="_blank">🚶 מהארמון לטריאנון</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">16:00-16:30</div>
+      <div class="stop-name">🧁 פטיסרי בוורסאי - Les pâtisseries du Roy <span class="act-optional">אופציה</span></div>
+      <div class="stop-desc">פטיסרי וסלון תה ב-8 Rue de la Paroisse, בעיר ורסאי (4.8, 314 ביקורות; שבת 09:00-19:00). אפשר גם בבוקר לפני הכניסה לארמון. מרחק ההליכה מהארמון ומהתחנה לא נבדק - לבדוק בכפתור. דירוגים ושעות לפי Google Maps, נבדק 10.11.26.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Les+pâtisseries+du+Roy&amp;query_place_id=ChIJBXJDrC995kcR2a9HROqcIuc" target="_blank">📍 Les pâtisseries du Roy</a>
+      </div>
+    </div>
+
+    <div class="hop">🚆 כ-50-60 דק' (הערכה) מתחנת Versailles Château Rive Gauche חזרה למלון: RER C עד Bibliothèque François Mitterrand, ושם מטרו 14 תחנה אחת · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Versailles+Chateau+Rive+Gauche&amp;destination=Adagio+Paris+Bercy+Village&amp;travelmode=transit" target="_blank">מסלול תחבורה ציבורית</a></div>
+
+    <div class="stop">
+      <div class="stop-time">17:30-19:30</div>
+      <div class="stop-name">🛏️ מנוחה במלון</div>
+      <div class="stop-desc">כשעתיים במלון: מנוחה, מקלחת והחלפת בגדים לארוחת החגיגה. השעה המדויקת תלויה במתי יוצאים מוורסאי.</div>
+    </div>
+
+    <div class="hop">🚇 כ-5 דק' נסיעה במטרו 14, שתי תחנות מ-Cour Saint-Émilion ל-Gare de Lyon (מדלת לדלת כ-15-20 דק' - הערכה) · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Le+Train+Bleu+Paris&amp;travelmode=transit" target="_blank">מסלול תחבורה ציבורית</a></div>
+
+    <div class="stop">
+      <div class="stop-time">20:00</div>
+      <div class="stop-name">🎉🍽️ ארוחת חגיגה - בת המצווה - Le Train Bleu</div>
+      <div class="stop-desc">ברזרי מרשימה ממש בתוך Gare de Lyon (שתי תחנות במטרו 14 מהמלון) - תקרות מצוירות מ-1900, מונומנט היסטורי. חוויה "וואו" מתאימה לחגיגה. מגיעים אליה מהמלון, אחרי המנוחה. חובה להזמין מקום מראש - להזמין ל-20:00.<br>🚇 מהמלון: מטרו 14, שתי תחנות.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Le+Train+Bleu+Gare+de+Lyon+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Le+Train+Bleu+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- יום 4 -->
+  <div class="day-panel" id="day-4">
+    <div class="day-title">יום 4 · ראשון 21.3.27 · מעבר + Disneyland Park (חצי יום)</div>
+
+    <div class="day-note">
+      💡 במקום יום מעבר "ריק" בנפרד, נכנסים לפארק כבר באותו אחה"צ. כרטיס Priority (נאסף בקופות הכרטיסים של הפארק, לפי האתר הרשמי) מעניק גישה מועדפת (priority, לא כניסה מיידית) למתקנים ולמופעים - הכרטיס פיזי בלבד, ולכן מחכים לקבלו לפני שמניחים שההטבה חלה.
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">בוקר</div>
+      <div class="stop-name">בוקר חופשי / צ'ק-אאוט</div>
+      <div class="stop-desc">זמן גמיש - חנות אחרונה, ארוחת בוקר, אריזה.</div>
+    </div>
+
+    <div class="hop">🚇 מהמלון ל-Gare de Lyon: מטרו 14, שתי תחנות מ-Cour Saint-Émilion (כ-5 דק' נסיעה; עם מזוודות לחשב כ-20 דק' מדלת לדלת - הערכה) · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Gare+de+Lyon+Paris&amp;travelmode=transit" target="_blank">מסלול</a></div>
+
+    <div class="stop">
+      <div class="stop-time">צהריים</div>
+      <div class="stop-name">Gare de Lyon → Marne-la-Vallée Chessy</div>
+      <div class="stop-desc">RER A ישירות, כ-35-40 דקות, בלי החלפות. עדיף לצאת מהמלון בין 10:00 ל-11:30, מחוץ לשעות העומס. 🚕 חלופה עם מזוודות: מונית (G7) או Uber ישירות מהמלון בברסי למלון בדיסני, בלי מטרו והחלפות - זמן נסיעה ומחיר לא אומתו, לבדוק באפליקציה לפני ההחלטה.</div>
+      <div class="badge-row">
+        <span class="stamp">🚆 RER A</span>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&origin=Gare+de+Lyon+Paris&destination=Marne-la-Vallee+Chessy+RER+Station&travelmode=transit" target="_blank">📍 מסלול</a>
+      </div>
+    </div>
+
+    <div class="hop">🚶 ~5-8 דק' הליכה מהתחנה למלון (Disneyland Hotel קרוב מאוד, בלי צורך בשאטל)</div>
+
+    <div class="stop">
+      <div class="stop-time">אחה"צ מוקדם</div>
+      <div class="stop-name">צ'ק-אין במלון הדיסני</div>
+      <div class="stop-desc">Disneyland Hotel (5 כוכבים, ממש בכניסה לפארק). 💡 הכרטיסים לפארקים נקנו בנפרד באתר הרשמי (שלושה ימים, 21-23.3, שני הפארקים), ולכן אפשר להפקיד מזוודות במלון ולהיכנס לפארק מיד אחה"צ - צ'ק-אין לפי הודעת המלון מ-15:00. ביום הכניסה יש לגשת עם אישור נכות מקורי ותעודה מזהה לקופות הכרטיסים לאימות התעריף ולקבלת כרטיס Priority (לבדוק מול המלון אם אפשר לקבל אותו גם בקבלה) - פירוט בטאב "אופציות נוספות".</div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">אחה"צ-ערב</div>
+      <div class="stop-name">🎢 Disneyland Park - מסלול אדרנלין (חצי יום)</div>
+      <div class="stop-desc">מסלול לפי מפת הפארק, בלי זיגזג: Discoveryland ← Frontierland ← Adventureland. מגבלות גובה/גיל לכל מתקן - לבדוק באפליקציה הרשמית של דיסני לפני הכניסה.<br>🚶 בתוך אתר הנופש - הליכה מהמלון או הסעה פנימית.</div>
+      <div class="badge-row"><span class="stamp">🎢 חצי יום</span></div>
+      <a class="map-btn" href="https://maps.google.com/?q=Disneyland+Park+Paris" target="_blank">📍 מפה</a>
+    </div>
+    <div class="stop">
+      <div class="stop-time">1</div>
+      <div class="stop-name">Star Wars Hyperspace Mountain (43) - ⚠️ ייתכן סגור</div>
+      <div class="stop-desc">רכבת הרים בחושך ב-Discoveryland, גובה מינימלי 1.20 מ'. לפי מדריך Tipper המתקן אמור להיסגר לשיפוץ ארוך בסוף 2026 ולחזור רק אחרי כמה חודשים, בגרסה משודרגת - לכן במרץ 2027 הוא עלול להיות סגור. לבדוק באפליקציה לפני הנסיעה; אם סגור, מתחילים ב-Big Thunder. לידה: Star Tours (39, גובה 1.02 מ'), Buzz Lightyear Laser Blast (35) ו-Orbitron (36) - קלים יותר, לשבור את הרצף.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">2</div>
+      <div class="stop-name">Big Thunder Mountain (9) + Phantom Manor (6)</div>
+      <div class="stop-desc">ב-Frontierland. Big Thunder: רכבת הרים, גובה מינימלי 1.02 מ' (לפי Tipper מדורגת 5 כוכבים). Phantom Manor ממש לידה - אטרקציה מפחידה באווירה, בלי מהירות.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">3</div>
+      <div class="stop-name">Pirates of the Caribbean (18)</div>
+      <div class="stop-desc">ב-Adventureland, סיום רגוע יחסית. אם נשאר זמן וכוח - סיבוב שני ב-Big Thunder Mountain בשעת החשיכה.</div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">ערב</div>
+      <div class="stop-name">ארוחת ערב - Disney Village</div>
+      <div class="stop-desc">אפשר לבחור מבין המסעדות בכפר - Earl of Sandwich או Five Guys למשהו קליל ומהיר, או The Steakhouse לארוחה מסודרת. ⚠️ לפי דיווח מ-17.9.26 (Theme Park Shark): Rainforest Café נסגר לצמיתות עד סוף 2026; Annette's Diner ו-Vapiano בשיפוץ ואמורים להיפתח בתחילת 2027, בלי תאריך מדויק; Casa Giulia (איטלקית) אמורה להיפתח עד סוף 2026. לבדוק מה פתוח לפני הנסיעה.</div>
+    </div>
+  </div>
+
+  <!-- יום 5 -->
+  <div class="day-panel" id="day-5">
+    <div class="day-title">יום 5 · שני 22.3.27 · Disneyland Park (יום מלא)</div>
+
+    <div class="day-note">
+      📏 עם ילדים בני 9-12 רוב המתקנים פתוחים, אבל כמה רכבות הרים עם מגבלת גובה מינימלית (בד"כ 81-120 ס"מ) - חשוב לבדוק באפליקציה מראש.
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">בוקר מוקדם</div>
+      <div class="stop-name">Extra Magic Time</div>
+      <div class="stop-desc">כניסה מוקדמת 30-60 דק' לפני הקהל הרחב. שימו לב: World of Frozen נמצא ב-Disney Adventure World (יום 6), לא כאן - ביום הזה כדאי לתעדף את Big Thunder Mountain, Peter Pan's Flight ו-Hyperspace Mountain (אם פתוחה). ⚠️ זכאות להזמנה דרך Booking לא אומתה.</div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">בוקר</div>
+      <div class="stop-name">🎢 הרכבות הגדולות</div>
+      <div class="stop-desc">Big Thunder Mountain (9) ← Phantom Manor (6), ואם Hyperspace Mountain (43) פתוחה - גם היא (ייתכן שסגורה לשיפוץ במרץ 2027). כרטיס Priority נותן גישה מועדפת אך לא מיידית, ולכן עדיין כדאי להגיע מוקדם לרכבות הפופולריות. Extra Magic Time הוא יתרון נוסף. ⚠️ לפי האתר הרשמי הכרטיס נותן priority access ולא כניסה מיידית; בחלק מהמתקנים זו כניסה בשעה מוסכמת - לוודא מול הצוות בכל מתקן.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">בוקר מאוחר</div>
+      <div class="stop-name">Discoveryland - סבב שני</div>
+      <div class="stop-desc">Star Tours (39), Orbitron (36), Buzz Lightyear Laser Blast (35). אם Hyperspace Mountain פתוחה - סיבוב חוזר.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">צהריים</div>
+      <div class="stop-name">Adventureland</div>
+      <div class="stop-desc">Pirates of the Caribbean (18), Adventure Isle (17), ו-Indiana Jones and the Temple of Peril (16) - רכבת הרים, גובה מינימלי 1.40 מ' (לפי Tipper), מפחידה מאוד, עם כניסת Single Rider. ⚠️ לבדוק אם כל הילדים עומדים בגובה (למדוד מראש), ולאמת באפליקציה.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">אחה"צ</div>
+      <div class="stop-name">Fantasyland - קצת הפסקה מהאדרנלין</div>
+      <div class="stop-desc">Peter Pan's Flight (24), Blanche-Neige (21), Les Voyages de Pinocchio (22), ו-La Tanière du Dragon (20) מתחת לטירה - קצרה ומפחידה קצת.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">שעת חשיכה</div>
+      <div class="stop-name">סיבוב אחרון + מופע לילה</div>
+      <div class="stop-desc">Big Thunder Mountain בחשיכה, ואז מופע הלילה מול הארמון (להגיע כ-45 דק' מראש).</div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">ערב</div>
+      <div class="stop-name">ארוחת ערב - The Steakhouse</div>
+      <div class="stop-desc">ב-Disney Village. באפליקציית דיסני של ההזמנה שלכם מופיע "Book a table - From 12 months before" - ההזמנה כבר פתוחה (נבדק 10.11.26).</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">ערב</div>
+      <div class="stop-name">🏴‍☠️ ארוחת ערב - Captain Jack's (חלופה ל-Steakhouse) <span class="act-optional">אופציה</span></div>
+      <div class="stop-desc">מסעדה בתוך אטרקציית Pirates of the Caribbean ב-Adventureland: יושבים ליד לגונה בתאורת לילה קריבית, והסירות של המתקן עוברות ליד השולחנות. מטבח קריבי, הרבה דגים ופירות ים. לפי ayther.fr (30.10.26, תפריט יוני 2026): תפריט מבוגר Trésor des Pirates €55 (ראשונה, עיקרית, קינוח, בלי שתייה); תפריט ילדים Moussaillon €30 לגילאי 3-11, כולל שתייה - יערה בת 12 משלמת תפריט מבוגר. משפחה: כ-€195 לפני שתייה (חישוב לפי המחירים האלה). צריך כרטיס פארק. הזמנה באפליקציה או בטלפון +33 1 60 30 40 50; לבקש שולחן ליד הלגונה. אפשר להזמין קינוח יום הולדת מראש (€25 לשניים). שעות - באפליקציה. המסעדה בתוך הפארק, אז להזמין שעה לפני מופע הלילה ולא אחריו.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Captain+Jack%27s+Restaurant+des+Pirates+Disneyland+Paris" target="_blank">📍 מפה</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- יום 6 -->
+  <div class="day-panel" id="day-6">
+    <div class="day-title">יום 6 · שלישי 23.3.27 · Disney Adventure World</div>
+
+    <div class="stop">
+      <div class="stop-time">בוקר מוקדם</div>
+      <div class="stop-name">Tower of Terror ואז Frozen Ever After</div>
+      <div class="stop-desc">Twilight Zone Tower of Terror (12) בצד העליון של הפארק, ומיד אחריה Frozen Ever After (13) ב-World of Frozen. אלה בדרך כלל המתקנים עם התור הארוך ביותר בפארק, וכרטיס Priority נותן גישה מועדפת אך לא מיידית (לוודא מול הצוות בכל מתקן), ולכן עדיף להגיע מוקדם. Extra Magic Time הוא יתרון נוסף.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">בוקר</div>
+      <div class="stop-name">Marvel Avengers Campus</div>
+      <div class="stop-desc">Avengers Assemble: Flight Force (8), Spider-Man W.E.B. Adventure (10), Hero Training Center (11).</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">צהריים</div>
+      <div class="stop-name">Worlds of Pixar - מתקני הריגושים</div>
+      <div class="stop-desc">RC Racer (20), Toy Soldiers Parachute Drop (18), Slinky Dog Zigzag Spin (19), Crush's Coaster (16), Cars Road Trip (21). מגבלות גובה - לבדוק באפליקציה, במיוחד ב-Crush's Coaster.</div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">צהריים</div>
+      <div class="stop-name">🐀 ארוחת צהריים - Bistrot Chez Rémy <span class="act-optional">אופציה</span></div>
+      <div class="stop-desc">מסעדה בעיצוב של רטטוי, צמודה לאטרקציה Ratatouille - יושבים "בגודל של עכבר" בין פקקי שמפניה וצנצנות ענק. מטבח צרפתי (סטייק עם רטטוי, דג, עוף), יש תפריט ילדים. מחירים מדויקים לא נמצאו - לפי dlptips.com בטווח היקר של מסעדות השירות בפארק. מומלץ להזמין מראש באפליקציה.</div>
+      <div class="badge-row">
+        <a class="map-btn" href="https://maps.google.com/?q=Bistrot+Chez+Remy+Disneyland+Paris" target="_blank">📍 מפה</a>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="stop-time">אחה"צ</div>
+      <div class="stop-name">Ratatouille (17) + Cars Quatre Roues Rallye (15)</div>
+      <div class="stop-desc">Ratatouille - אטרקציה פנימית תלת-ממדית, לא מפחידה, טובה כמנוחה. אחריה Animation Celebration (3) ו-Cars Quatre Roues Rallye אם נשאר זמן.</div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">ערב</div>
+      <div class="stop-name">מופע לילה / זיקוקים</div>
+      <div class="stop-desc">לבדוק לוח מופעים כשמתפרסם - סיום מרשים לטיול לפני הטיסה חזרה. טיפ ממשפחות שביקרו: לא לפספס את המופע - חוויה מרשימה ומשמשת גם הזדמנות לשבת ולנוח. אין אזור ישיבה מסומן, הקהל מתקבץ מול הארמון - להגיע לפחות 45 דקות מראש למקום טוב. ולהיות מודעים שמופעים (למשל "מלך האריות") יכולים להתבטל ברגע האחרון בלי הסבר - שווה תוכנית ב' לערב.</div>
+    </div>
+  </div>
+
+  <!-- יום 7 -->
+  <div class="day-panel" id="day-7">
+    <div class="day-title">יום 7 · רביעי 24.3.27 · חזרה הביתה</div>
+
+    <div class="day-note">
+      ✈️ לפי הכרטיס בפועל: טיסה CDG 14:45 → TLV 20:10. זה אומר **בוקר מוגבל** - לא יישאר זמן לפארק או ל-Disney Village, צריך לצאת מהמלון מוקדם.
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">08:30-09:00</div>
+      <div class="stop-name">צ'ק-אאוט מהמלון בדיסני</div>
+      <div class="stop-desc">חייבים לצאת מוקדם - עם טיסה ב-14:45 והצורך להגיע ל-CDG עם מרווח ביטחון, אין זמן לפארק הבוקר. לארוז בערב הקודם כדי לחסוך זמן.</div>
+    </div>
+
+    <div class="hop">🚶 ~5-8 דק' הליכה מהמלון לתחנת Chessy</div>
+
+    <div class="stop">
+      <div class="stop-time">09:15-09:30</div>
+      <div class="stop-name">Chessy → Châtelet-Les Halles → CDG</div>
+      <div class="stop-desc">RER A מ-Chessy עד Châtelet-Les Halles, מעבר ל-RER B עד CDG. סה"כ כ-60-70 דקות עם ההחלפה - מגיעים לשדה כ-10:30-11:00, מרווח בטוח של כ-3.5-4 שעות לפני הטיסה.</div>
+      <div class="badge-row">
+        <span class="stamp">🚆 RER A+B</span>
+        <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&origin=Marne-la-Vallee+Chessy+RER+Station&destination=Charles+de+Gaulle+Airport&travelmode=transit" target="_blank">📍 מסלול מלא</a>
+      </div>
+    </div>
+
+    <div class="hotel-card">
+      <span class="pick-tag">✓ עדיף - מאומת</span>
+      <h3>🚄 חלופה: TGV ישיר מ-Chessy ל-CDG</h3>
+      <ul>
+        <li>קיים קו TGV ישיר מתחנת Marne-la-Vallée Chessy ישירות ל-CDG2 TGV - נסיעה של כ-10-11 דקות בלבד!</li>
+        <li>עם בוקר מוגבל כמו היום, זו אופציה משתלמת מאוד - חוסכת כשעה מול ה-RER, ומאפשרת יציאה קצת יותר מאוחרת מהמלון</li>
+        <li>⚠️ לא תדיר - כ-3-7 יציאות ביום בלבד, חובה להזמין מקומות מראש ולוודא שיש יציאה שמתאימה לטיסת 14:45</li>
+        <li>הזמנה דרך אתר SNCF Connect - לבדוק לוח זמנים ומחיר (כ-8-15€ למבוגר, הערכה)</li>
+      </ul>
+      <div class="badge-row">
+        <a class="map-btn" href="https://www.sncf-connect.com/en-en/" target="_blank">🎟️ SNCF Connect</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">14:45</div>
+      <div class="stop-name">✈️ טיסה חזרה לישראל</div>
+      <div class="stop-desc">LY324, CDG 14:45 → TLV 20:10. צ'ק-אין ב-CDG נפתח כ-3 שעות מראש - להיות שם לא יאוחר מ-11:45.</div>
+      <div class="badge-row">
+        <span class="stamp">✈️ LY324</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="cat-title">📋 הערות חשובות</div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ סגור</span>
+    <h3>🎫 כרטיסי כניסה לדיסנילנד</h3>
+    <ul>
+      <li>שתי הזמנות באתר הרשמי של דיסנילנד פריז (נבדק מול מייל האישור): מס' 37011932 (2 מבוגרים) ומס' 37012077 (מבוגר + ילד)</li>
+      <li>סוג: כרטיס מתוארך 3 ימים לשני הפארקים, 21-23.3.27, בתעריף נכים (25% הנחה)</li>
+      <li>סה"כ ששולם: €865.50 (€439.50 + €426.00) - שולם ב-31.10.26</li>
+      <li><b>ביטול עד 3 ימים לפני הביקור (עד 18.3.27)</b> - מצוין בכרטיס</li>
+      <li>הכרטיסים ב-"My Bookings" באתר או ב-"My Tickets &amp; Passes" באפליקציה. בכניסה: קוד QR + תעודה מזהה</li>
+      <li>⚠️ ביום הכניסה חובה להציג אישור נכות מקורי בקופות; בלעדיו משלמים את ההפרש למחיר כרטיס רגיל</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🏨 מלון דיסני</h3>
+    <ul>
+      <li>הוזמן דרך Booking: Disneyland Hotel, 21-24.3.27, ארוחת בוקר כלולה, ביטול חינם עד 13.3.27 23:59</li>
+      <li>כרטיסי הפארק לא כלולים (נקנו בנפרד). זכאות ל-Extra Magic Time לא אומתה - לשאול את המלון</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>⏰ תאריכים להזכיר</h3>
+    <ul>
+      <li>~18-21.2.27: למלא טופס Priority (תזכורת קיימת ל-18.2.27)</li>
+      <li>✅ הזמנת מסעדות בדיסני - פתוחה כבר עכשיו באפליקציה (לפי האפליקציה של ההזמנה שלכם: מ-12 חודשים לפני). להזמין בהקדם</li>
+      <li>13.3.27: אחרון לביטול חינם של המלון; 18.3.27: אחרון לביטול הכרטיסים</li>
+      <li>לבדוק סטטוס Hyperspace Mountain (שיפוץ אפשרי) וכל שיפוץ אחר כחודשיים לפני</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ===================== מלונות ===================== -->
+<div class="main-panel" id="panel-hotels">
+
+  <div class="cat-title">🏨 פריז</div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ מומלץ</span>
+    <h3>Adagio Bercy Village</h3>
+    <ul>
+      <li>כתובת: 1-7 cour du Minervois, 75012. מטרו 14 - Cour Saint-Émilion</li>
+      <li>שתי תחנות במטרו 14 מ-Gare de Lyon (כ-5 דק' נסיעה, לא הליכה); משם RER A ישיר לדיסני</li>
+      <li>הוזמן: 18-21.3.27 (3 לילות), תעריף גמיש עם ארוחת בוקר, ביטול חינם עד 17.3.27</li>
+      <li>דירת "Apartment" עד 4 אנשים (36 מ"ר) - מדויק למשפחה שלכם</li>
+      <li>בתוך שכונת מסעדות/חנויות Bercy Village</li>
+      <li>מטבח מלא, ארוחת בוקר חינם לילדים עד 16</li>
+      <li>מחוז 12 - נחשב בטוח ושקט</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Adagio+Paris+Bercy+Village" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://all.accor.com/hotel/A0X1/index.en.shtml" target="_blank">🔗 אתר רשמי</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Adagio Paris Nation (חלופה)</h3>
+    <ul>
+      <li>3 דק' הליכה למטרו Daumesnil, כ-15-20 דק' ל-RER A</li>
+      <li>קרוב לבסטיי ולמארה</li>
+    </ul>
+  </div>
+
+  <div class="cat-title">🏰 יורודיסני</div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ הבחירה - 5 כוכבים</span>
+    <h3>Disneyland Hotel (ממש בכניסה לפארק)</h3>
+    <ul>
+      <li>המלון הרשמי היוקרתי ביותר - ממוקם ישירות בכניסה ל-Disneyland Park, חלק מהחדרים עם נוף לטירה</li>
+      <li>עבר שיפוץ ונפתח מחדש ב-25.1.2024 - "Deluxe", "Castle Club" וסוויטות "Signature" בהתאם לרמת שירות ולואונג'</li>
+      <li>מסעדות: La Table de Lumière (פיין-דיינינג, ~120€), La Forêt Secrète (~140-200€), ארוחת דמויות Royal Banquet (~100€ למבוגר) - שמות ומחירים לא אומתו, לבדוק באתר המלון</li>
+      <li>מועדון ילדים חינם (Royal Kids Club, גילאי 4-11), ספא, נסיכות מסתובבות במלון, כניסה ייעודית לפארק - לא צריך שאטל בכלל</li>
+      <li>⚠️ מחיר: כ-800-2,000£ ללילה (2026) - קפיצה עצומה מהמלונות הרגילים</li>
+      <li>💡 ההזמנה בוצעה דרך Booking (ארוחת בוקר כלולה, ביטול חינם עד 13.3.27 23:59), וכרטיסי הפארקים נקנו בנפרד באתר הרשמי כדי לקבל הנחת נכים. זכאות ל-Extra Magic Time להזמנה דרך צד ג' לא אומתה - לשאול את המלון ישירות לפני הנסיעה</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.disneylandparis.com/en-gb/hotels/disneyland-hotel/" target="_blank">🔗 אתר רשמי (מומלץ)</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Disney Hotel New York - The Art of Marvel (4 כוכבים, חלופה)</h3>
+    <ul>
+      <li>אופציית ביניים מבחינת מחיר - נושא מארוול מודרני, טוב לילדים אוהבי גיבורי-על</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Disney's Sequoia Lodge (חלופה משתלמת)</h3>
+    <ul>
+      <li>הכי משתלם מבין המלונות הרשמיים</li>
+      <li>בריכה מקורה, חדרי משפחה עד 5 אנשים</li>
+      <li>20-25 דק' הליכה לפארקים, שאטל חינם תדיר</li>
+      <li>כולל Extra Magic Time</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.disneylandparis.com/en-gb/hotels/hotel-sequoia-lodge/" target="_blank">🔗 אתר רשמי</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>Disney's Hotel Cheyenne (חלופה זולה)</h3>
+    <ul>
+      <li>הזול מבין המלונות הרשמיים</li>
+      <li>נושא קאובוי, חדרים פשוטים אך אווירה קסומה לילדים</li>
+      <li>כולל Extra Magic Time ושאטל חינם</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ===================== תחבורה ===================== -->
+<div class="main-panel" id="panel-transit">
+
+  <div class="cat-title">✈️ יציאה משדה התעופה (בן גוריון → CDG)</div>
+
+  <div class="transit-step">
+    <div class="stop-time">בישראל</div>
+    <div class="stop-desc">טיסה ישירה מנתב"ג לשארל דה גול (CDG), כ-4.5-5 שעות טיסה. חברות: אל על, איזראייר, טרנסאוויה, ווילינג'איר.</div>
+  </div>
+
+  <div class="transit-step">
+    <div class="stop-time">CDG → Gare de Lyon</div>
+    <div class="stop-desc">RER B מתחת לטרמינל 2 עד Châtelet-Les Halles, מעבר רציף (בלי מדרגות) ל-RER A מזרחה, תחנה אחת עד Gare de Lyon. כ-45-56 דקות. €14 מבוגר, €7 מוזל לגילאי 4 עד מתחת ל-10 (מחירון 2026). כרטיסים בקופות אוטומטיות בתחנה או באפליקציה.</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.iledefrance-mobilites.fr/" target="_blank">🎟️ Ile-de-France Mobilités</a>
+    </div>
+  </div>
+
+  <div class="cat-title">🏰 פריז → יורודיסני</div>
+
+  <div class="transit-step">
+    <div class="stop-time">Gare de Lyon → Marne-la-Vallée Chessy</div>
+    <div class="stop-desc">RER A ישירות, בלי החלפות, כ-35-40 דקות.</div>
+  </div>
+
+  <div class="cat-title">🎢 יורודיסני → שדה תעופה (סוף הטיול)</div>
+
+  <div class="transit-step">
+    <div class="stop-time">Chessy → CDG</div>
+    <div class="stop-desc">RER A חזרה ל-Châtelet-Les Halles, מעבר ל-RER B ל-CDG (כ-60-70 דק'). חלופה מומלצת: TGV ישיר מ-Chessy ל-CDG, רק 10-11 דקות אבל דורש הזמנה מראש (ראו יום 7 בטיול).</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.sncf-connect.com/en-en/" target="_blank">🎟️ SNCF Connect</a>
+    </div>
+  </div>
+
+  <div class="cat-title">🎫 כרטיסים</div>
+
+  <div class="transit-step">
+    <div class="stop-time">לבדוק</div>
+    <div class="stop-desc">מחירון 2026 של Île-de-France Mobilités (לאמת מחירון 2027): כרטיס Métro-Train-RER בודד €2.55 במחיר אחיד לכל מרחק, €1.30 מוזל לגילאי 4 עד מתחת ל-10. הוא מתאים גם לוורסאי ולדיסני (Chessy), אבל לא לשדה התעופה - לאמת בעמדה. כרטיס שדה תעופה: €14, מוזל €7. Navigo Jour: €12.30 ליום, בלי שדות תעופה. Navigo Semaine (€32.40) תקף מיום שני עד ראשון ולא 7 ימים מיום הקנייה, ולכן לא משתלם לטיול מחמישי עד רביעי. הכי פשוט: כרטיסים בודדים באפליקציית Île-de-France Mobilités או על כרטיס Navigo Easy.</div>
+  </div>
+
+</div>
+
+<!-- ===================== מסעדות ===================== -->
+<div class="main-panel" id="panel-food">
+
+  <div class="day-note">
+    🥖 מקום אחד לכל ערב בפריז, ובהמשך רשימת כל המקומות מהמאמר עם קישורי מפה.
+  </div>
+
+  <div class="cat-title">🍽️ יום 1 - Chez Janou (המארה)</div>
+
+  <div class="stop">
+    <div class="stop-name">Chez Janou</div>
+    <div class="stop-desc">2 Rue Roger Verlomme, רובע 3. ביסטרו פרובנסלי (ראטטואיל, דג מוקפץ, גמברי), מוס שוקולד בקערה ענקית לשירות עצמי - שווה לילדים. שעות: כל יום, ערב 19:00-23:30 (שני מקורות); צהריים מ-12:00, עד 14:00 לפי Gault&amp;Millau ועד 15:30 לפי מקור אחר. מחירים לפי Gault&amp;Millau 2026: ראשונות €12, עיקריות €20-24, קינוחים €9. ציון Gault&amp;Millau: 11/20. הזמנה בטלפון +33 1 42 72 28 41 (אומת בשני מקורות). דירוג גולשים: לא אומת.<br>🚇 קרוב לתחנת Chemin Vert (מטרו 8).</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://waze.com/ul?q=Chez+Janou+2+Rue+Roger+Verlomme+Paris" target="_blank">🚗 וויז</a>
+      <a class="map-btn" href="https://maps.google.com/?q=Chez+Janou+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Chez+Janou+2+Rue+Roger+Verlomme+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+    </div>
+  </div>
+
+  <div class="cat-title">🍽️ יום 2 - ליד המלון</div>
+
+  <div class="stop">
+    <div class="stop-name">Bercy Village (Cour Saint-Émilion)</div>
+    <div class="stop-desc">מדרחוב המסעדות Cour Saint-Émilion צמוד למלון, נוח אחרי השיט ביום 2. מומלצים: L'Atelier Artisan Crêpier (קרפים, 32 Cour Saint-Émilion; 4.6, 7,256 ביקורות; פתוח עד 24:00 בחמישי-שישי; טל' +33 1 44 67 01 16), L'Auberge Aveyronnaise (צרפתי מסורתי, 40 Rue Gabriel Lamé; 4.5, 4,841 ביקורות; 19:00-23:00, סגור בראשון; טל' +33 1 43 40 12 24), Petit Bao (באו ונודלס, 58 Cour Saint-Émilion; 4.9, 2,255 ביקורות; עד 22:30 בחמישי, 23:00 בשישי). דירוגים ושעות לפי Google Maps, נבדק 10.11.26.</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Bercy+Village+Cour+Saint-Emilion+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Bercy+Village+Cour+Saint-Emilion+Paris&amp;travelmode=walking" target="_blank">🚶 הליכה מהמלון</a>
+    </div>
+  </div>
+
+  <div class="cat-title">🎉 יום 3 - Le Train Bleu (ארוחת בת המצווה)</div>
+
+  <div class="stop">
+    <div class="stop-name">Le Train Bleu</div>
+    <div class="stop-desc">ברזרי היסטורית ומרשימה ממש בתוך Gare de Lyon (שתי תחנות במטרו 14 מהמלון) - תקרות מצוירות מ-1900, מונומנט לאומי. חוויה "וואו" מושלמת לחגיגת בת המצווה. חובה להזמין מקום מראש - ל-20:00, אחרי מנוחה במלון.<br>4 Place Louis Armand. פתוח כל יום 12:00-14:00 ו-19:00-23:30. תפריטים (לפי Gault&amp;Millau 2026): Voyageur €57, Paris Lyon Méditerranée €78, Train Bleu €120 - לא כולל שתייה. יש תפריט ילדים. הזמנה: TheFork או טלפון +33 1 43 43 09 06. הציון של Gault&amp;Millau: 12/20 - המקום נבחר בגלל החוויה והאווירה ולא בגלל הקולינריה. דירוג גולשים - לא אומת.<br>🚇 מהמלון: מטרו 14, שתי תחנות עד Gare de Lyon (בתחנה גם מטרו 1, RER A ו-D).</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://waze.com/ul?q=Le+Train+Bleu+4+Place+Louis+Armand+Paris" target="_blank">🚗 וויז</a>
+      <a class="map-btn" href="https://maps.google.com/?q=Le+Train+Bleu+Gare+de+Lyon+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Le+Train+Bleu+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון</a>
+    </div>
+  </div>
+
+  <div class="cat-title">🍦 מאפיות, גלידות ומקרונים - לפי המסלול</div>
+
+  <div class="day-note">
+    מקומות קטנים ליד התחנות של כל יום. דירוג, מספר ביקורות, טלפון ושעות - לפי Google Maps, נבדק 10.11.26; השעות הן ליום הביקור המתוכנן ועשויות להשתנות. ליד המלון בברסי לא נמצאה מאפייה עם דירוג טוב.
+  </div>
+
+  <div class="hotel-card">
+    <h3>יום 1 (חמישי) - המארה, לפני Chez Janou</h3>
+    <ul>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Brigat%27&amp;query_place_id=ChIJtcc54wht5kcR_KzUj-RgS44" target="_blank" style="color:var(--accent)">📍 Brigat&#39;</a> - פטיסרי. 6 Rue du Pas de la Mule, דקת הליכה מ-Chez Janou. 4.7 (1,417 ביקורות). חמישי 07:30-20:00. טל' +33 1 57 40 83 85</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=REŸS+-+Glaces+Eternelles&amp;query_place_id=ChIJyy3MiBhv5kcRcwxdblKLf-s" target="_blank" style="color:var(--accent)">📍 REŸS - Glaces Eternelles</a> - גלידה. 4 Rue du Bourg Tibourg. 4.7 (1,579). חמישי 12:30-19:00. טל' +33 1 57 40 60 35</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Une+Glace+à+Paris&amp;query_place_id=ChIJH0x20QJu5kcRI9QE1MOadJQ" target="_blank" style="color:var(--accent)">📍 Une Glace à Paris</a> - גלידה. 15 Rue Sainte-Croix de la Bretonnerie. 4.4 (1,067). חמישי 13:00-19:00. טל' +33 1 49 96 98 33</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>יום 2 (שישי) - לובר וטווילרי</h3>
+    <ul>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=OH+La+La+C+BON&amp;query_place_id=ChIJXZfJIQhv5kcR0NZVJeN2XJ4" target="_blank" style="color:var(--accent)">📍 OH La La C BON</a> - מאפייה. 178 Rue de Rivoli, מול הלובר. 4.5 (604). שישי 08:30-22:00. טל' +33 6 18 94 10 85</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pierre+Hermé&amp;query_place_id=ChIJcdFgeS1u5kcRQx_5AwD2hSw" target="_blank" style="color:var(--accent)">📍 Pierre Hermé</a> - מקרונים. 4 Rue Cambon, ליד הטווילרי. 4.4 (961). שישי 10:00-20:00. טל' +33 1 57 97 82 65</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>יום 2 (שישי) - אייפל ורציף השיט</h3>
+    <ul>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Pâtisserie+Matthieu+Pauline&amp;query_place_id=ChIJ55hoBgBv5kcRd5GS338HYJ8" target="_blank" style="color:var(--accent)">📍 La Pâtisserie Matthieu Pauline</a> - פטיסרי קטן. 24 Rue Cler. 4.9 (112 ביקורות - מעט). שישי 08:00-19:30. טל' +33 1 42 73 18 92</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Boulangerie+Maison+Bergeron&amp;query_place_id=ChIJu6GFod9v5kcRr7mQ8je2FRE" target="_blank" style="color:var(--accent)">📍 Boulangerie Maison Bergeron</a> - מאפייה. 112 Rue Saint-Dominique. 4.5 (1,805). שישי 07:00-20:15. טל' +33 1 45 51 31 01</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Glaces+Moustache&amp;query_place_id=ChIJ_3DSSehv5kcRA68ejc53ygo" target="_blank" style="color:var(--accent)">📍 Glaces Moustache</a> - גלידה. 44 Av. de la Bourdonnais, בין המגדל לרציף השיט. 4.6 (523). שישי 12:00-20:30. טל' +33 6 31 95 86 99</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>יום 3 (שבת) - ורסאי, בעיר ליד הארמון</h3>
+    <ul>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Les+pâtisseries+du+Roy&amp;query_place_id=ChIJBXJDrC995kcR2a9HROqcIuc" target="_blank" style="color:var(--accent)">📍 Les pâtisseries du Roy</a> - פטיסרי וסלון תה. 8 Rue de la Paroisse. 4.8 (314). שבת 09:00-19:00. טל' +33 9 82 65 63 34</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Les+Petites+Duchesses+de+Gantet&amp;query_place_id=ChIJbWieM0V95kcRzQv5H5mWxDY" target="_blank" style="color:var(--accent)">📍 Les Petites Duchesses de Gantet</a> - פטיסרי בשוק Notre-Dame. 4.8 (53 ביקורות - מעט). שבת 08:30-19:00. טל' +33 6 09 11 98 38</li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Maison+La+Varenne&amp;query_place_id=ChIJd-gi37B95kcRIMVWTXDb9d8" target="_blank" style="color:var(--accent)">📍 Maison La Varenne</a> - פטיסרי. 9 Rue des 2 Portes. 4.6 (240). שבת 10:00-19:30. טל' +33 1 39 54 35 18</li>
+    </ul>
+  </div>
+
+  <div class="cat-title">🥐 אופציות נוספות בפריז (לא משובצות בימים)</div>
+
+  <div class="stop">
+    <div class="stop-name">Bouillon Pigalle <span class="act-optional">אופציה</span></div>
+    <div class="stop-desc">22 Boulevard de Clichy (רובע 18). בראסרי עממי, פתוח כל יום 12:00-24:00. לפי כתבה מ-2022: ראשונות €2.20-8.80, עיקריות €8.50-12.50, קינוחים €2.80-4.50 (הערכה - לא מאומת להיום). תורים נפוצים, וייתכן שיש הזמנה אונליין - לבדוק באתר bouillonlesite.com. רחוק מברסי, מתאים רק אם אתם בכל מקרה במונמארטר.<br>🚇 קרוב לתחנת Pigalle (מטרו 2).</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://waze.com/ul?q=Bouillon+Pigalle+22+Boulevard+de+Clichy+Paris" target="_blank">🚗 וויז</a>
+      <a class="map-btn" href="https://maps.google.com/?q=Bouillon+Pigalle+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Bouillon+Pigalle+22+Boulevard+de+Clichy+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-name">La Felicità (Station F) <span class="act-optional">אופציה</span></div>
+    <div class="stop-desc">רובע 13, קרוב יחסית לברסי. לפי האתר הרשמי של Big Mamma זהו כיום מתחם אוכל (food court) פתוח כל יום, בלי הזמנה מראש. מחירים ושעות - לא נמצאו, לבדוק באתר. פיצה/פסטה - אפשרות בטוחה לילדים.<br>🚇 קו 14 ישיר מ-Cour Saint-Émilion לתחנת Bibliothèque François Mitterrand (ליד Station F).</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.bigmammagroup.com/italian-restaurants/la-felicita" target="_blank">🔗 אתר רשמי</a>
+      <a class="map-btn" href="https://maps.google.com/?q=La+Felicita+Station+F+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Station+F+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+    </div>
+  </div>
+
+  <div class="cat-title">📰 כל המקומות מהמאמר של France Voyager</div>
+
+  <div class="day-note">
+    רשימה מלאה מהמאמר, לפי הקטגוריות שלו. כפתור המפה פותח את המקום בגוגל מפס, ושם מופיעים טלפון, שעות ודירוג עדכניים. כתובות וטלפונים לא נכתבו כאן כי לא אומתו מול מקור רשמי; התיאורים הם לפי המאמר.
+  </div>
+
+  <div class="hotel-card">
+    <h3>🥖 מאפיות</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=Maison+d%27Isabelle+Paris" target="_blank" style="color:var(--accent)">📍 Maison d&#39;Isabelle</a> - רובע 5. קרואסון שזכה ב-2018; להגיע מוקדם.</li>
+      <li><a href="https://maps.google.com/?q=Sain+Boulangerie+Paris" target="_blank" style="color:var(--accent)">📍 Sain Boulangerie</a> - רובע 3 / 10. מאפים וקפה, אפשר לשבת.</li>
+      <li><a href="https://maps.google.com/?q=Mamiche+Paris" target="_blank" style="color:var(--accent)">📍 Mamiche</a> - רובע 9 / 10. באגט, קרואסונים ובבקה.</li>
+      <li><a href="https://maps.google.com/?q=Carton+Boulangerie+Paris" target="_blank" style="color:var(--accent)">📍 Carton Boulangerie</a> - רובע 10, ליד Gare du Nord. קרואסון שזכה ב-2025; רחוק מהמלון.</li>
+      <li><a href="https://maps.google.com/?q=Artisan+Boulanger+M.+Denis+Paris" target="_blank" style="color:var(--accent)">📍 Artisan Boulanger M. Denis</a> - רובע 9. באגט מסורתי.</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🍫 מתוקים ושוקולד</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=Edwart+Chocolatier+Paris" target="_blank" style="color:var(--accent)">📍 Edwart Chocolatier</a> - שוקולטייר.</li>
+      <li><a href="https://maps.google.com/?q=Plaq+Chocolat+Paris" target="_blank" style="color:var(--accent)">📍 Plaq Chocolat</a> - שוקולטייר.</li>
+      <li><a href="https://maps.google.com/?q=Chapon+Chocolatier+Paris" target="_blank" style="color:var(--accent)">📍 Chapon Chocolatier</a> - שוקולטייר.</li>
+      <li><a href="https://maps.google.com/?q=Chocolat+Foucher+Paris" target="_blank" style="color:var(--accent)">📍 Chocolat Foucher</a> - שוקולטייר.</li>
+      <li><a href="https://maps.google.com/?q=Ladur%C3%A9e+Bonaparte+Paris" target="_blank" style="color:var(--accent)">📍 Ladurée Bonaparte</a> - מקרונים; עצירה קצרה.</li>
+      <li><a href="https://maps.google.com/?q=Stohrer+Paris" target="_blank" style="color:var(--accent)">📍 Stohrer</a> - רובע 2. הפטיסרי הוותיק בפריז (1730).</li>
+      <li><a href="https://maps.google.com/?q=La+Galerie+Four+Seasons+George+V+Paris" target="_blank" style="color:var(--accent)">📍 La Galerie Four Seasons George V</a> - תה אחר הצהריים במלון יוקרה; יקר מאוד.</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>☕ בתי קפה וקז'ואל</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=La+Grande+%C3%89picerie+de+Paris+Paris" target="_blank" style="color:var(--accent)">📍 La Grande Épicerie de Paris</a> - מעדנייה גדולה; טוב לפיקניק.</li>
+      <li><a href="https://maps.google.com/?q=Carette+Paris" target="_blank" style="color:var(--accent)">📍 Carette</a> - שוקו חם; תיירותי ויקר.</li>
+      <li><a href="https://maps.google.com/?q=Les+Deux+Magots+Paris" target="_blank" style="color:var(--accent)">📍 Les Deux Magots</a> - קפה היסטורי; תיירותי ויקר.</li>
+      <li><a href="https://maps.google.com/?q=March%C3%A9+des+Enfants+Rouges+Paris" target="_blank" style="color:var(--accent)">📍 Marché des Enfants Rouges</a> - רובע 3. שוק אוכל מקורה; ימי פתיחה לא אומתו.</li>
+      <li><a href="https://maps.google.com/?q=L%27As+du+Fallafel+Paris" target="_blank" style="color:var(--accent)">📍 L&#39;As du Fallafel</a> - מראיי. תור ארוך; לא הייתי מתעדף.</li>
+      <li><a href="https://maps.google.com/?q=Au+Pied+de+Cochon+Paris" target="_blank" style="color:var(--accent)">📍 Au Pied de Cochon</a> - רובע 1. פתוח 24/7 לפי המאמר; תיירותי.</li>
+      <li><a href="https://maps.google.com/?q=Peppe+Pizzeria+Paris" target="_blank" style="color:var(--accent)">📍 Peppe Pizzeria</a> - פיצה; לא אומת.</li>
+      <li><a href="https://maps.google.com/?q=Bouillon+Pigalle+Paris" target="_blank" style="color:var(--accent)">📍 Bouillon Pigalle</a> - פירוט למעלה.</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🍷 ביסטרו</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=L%27Avant+Comptoir+du+March%C3%A9+Paris" target="_blank" style="color:var(--accent)">📍 L&#39;Avant Comptoir du Marché</a> - רובע 6. בר בעמידה - פחות מתאים לילדים.</li>
+      <li><a href="https://maps.google.com/?q=Chez+Janou+Paris" target="_blank" style="color:var(--accent)">📍 Chez Janou</a> - משובץ ביום 1.</li>
+      <li><a href="https://maps.google.com/?q=La+Jacobine+Paris" target="_blank" style="color:var(--accent)">📍 La Jacobine</a> - רובע 6. קטן; לא אומת.</li>
+      <li><a href="https://maps.google.com/?q=Le+Coq+et+Fils+Paris" target="_blank" style="color:var(--accent)">📍 Le Coq et Fils</a> - מונמארטר. עוף צלוי; לא אומת.</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🌹 רומנטי / ערב זוגי</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=Bonnie+Restaurant+Paris" target="_blank" style="color:var(--accent)">📍 Bonnie Restaurant</a> - נוף פנורמי; לא אומת.</li>
+      <li><a href="https://maps.google.com/?q=Le+Train+Bleu+Paris" target="_blank" style="color:var(--accent)">📍 Le Train Bleu</a> - משובץ ביום 3.</li>
+      <li><a href="https://maps.google.com/?q=Faubourg+Daimant+Paris" target="_blank" style="color:var(--accent)">📍 Faubourg Daimant</a> - מטבח מהצומח.</li>
+      <li><a href="https://maps.google.com/?q=La+Bo%C3%AEte+aux+Lettres+Paris" target="_blank" style="color:var(--accent)">📍 La Boîte aux Lettres</a> - מונמארטר.</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>💎 פנינים נסתרות</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=Ramdam+le+Comptoir+Paris" target="_blank" style="color:var(--accent)">📍 Ramdam le Comptoir</a> - ביסטרו שכונתי; לא אומת.</li>
+      <li><a href="https://maps.google.com/?q=La+Petite+P%C3%A9rigourdine+Paris" target="_blank" style="color:var(--accent)">📍 La Petite Périgourdine</a> - ביסטרו מסורתי; לא אומת.</li>
+      <li><a href="https://maps.google.com/?q=La+Felicit%C3%A0+Paris" target="_blank" style="color:var(--accent)">📍 La Felicità</a> - פירוט למעלה.</li>
+      <li><a href="https://maps.google.com/?q=Le+Vieux+Bistrot+Paris" target="_blank" style="color:var(--accent)">📍 Le Vieux Bistrot</a> - לא אומת.</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🍾 ברי יין (למבוגרים)</h3>
+    <ul>
+      <li><a href="https://maps.google.com/?q=Le+Barav+Paris" target="_blank" style="color:var(--accent)">📍 Le Barav</a> - רובע 3.</li>
+      <li><a href="https://maps.google.com/?q=Soif+la+Cave+%C3%A0+Pigalle+Paris" target="_blank" style="color:var(--accent)">📍 Soif la Cave à Pigalle</a> - יין טבעי.</li>
+      <li><a href="https://maps.google.com/?q=Juveniles+Paris" target="_blank" style="color:var(--accent)">📍 Juveniles</a> - בר יין וביסטרו.</li>
+    </ul>
+  </div>
+
+  <div class="cat-title">🏰 דיסני - מסעדות ששווה להזמין מראש</div>
+
+  <div class="day-note">
+    ההזמנה כבר פתוחה באפליקציה. מחירים לפי ayther.fr (3.11.26 ו-30.10.26) - עשויים להשתנות עד מרץ. Plaza Gardens (ארוחה עם דמויות ב-Main Street) סגורה לשיפוץ מאפריל 2026, ופתיחה מחדש הוכרזה לתחילת 2027 - לא בטוח שתהיה פתוחה.
+  </div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ מומלץ</span>
+    <h3>🏴‍☠️ Captain Jack's (Disneyland Park)</h3>
+    <ul>
+      <li>בתוך Pirates of the Caribbean, ליד הלגונה - מתאים למשפחה שאוהבת את המתקנים</li>
+      <li>מבוגר €55, ילד 3-11 €30 (יערה משלמת מבוגר)</li>
+      <li>משובץ כאופציה ביום 5 בערב</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🐀 Bistrot Chez Rémy (Disney Adventure World)</h3>
+    <ul>
+      <li>עיצוב רטטוי, צמוד לאטרקציה</li>
+      <li>מחירים לא אומתו - בטווח היקר</li>
+      <li>משובץ כאופציה ביום 6 בצהריים</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>👑 Royal Banquet (במלון Disneyland Hotel שלכם)</h3>
+    <ul>
+      <li>מזנון עם מיקי, מיני, דונלד, דייזי, גופי ופלוטו בתלבושות מלכותיות</li>
+      <li>ארוחת בוקר €45 מבוגר / €36 ילד 3-11; צהריים/ערב €100 / €50</li>
+      <li>ביקורות (insidethemagic.net, 9.2026): צפוף, תור אחד למזנון, מבחר מוטה לפירות ים - פחות מתאים לילדים</li>
+      <li>לבדוק אם ארוחת הבוקר שכלולה בהזמנה שלכם היא כאן או במסעדה אחרת</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>✨ La Table de Lumière (Disneyland Hotel)</h3>
+    <ul>
+      <li>ארוחת ערב עם זוגות נסיכים ונסיכות - רק לאורחי המלון, כלומר אתם זכאים</li>
+      <li>כ-€120 למבוגר (ayther.fr); מחיר ילד לא נמצא</li>
+      <li>היקר ביותר - שווה רק אם רוצים ערב חגיגה שני</li>
+    </ul>
+  </div>
+
+  <div class="cat-title">🎢 Disney Village</div>
+
+  <div class="stop">
+    <div class="stop-name">The Steakhouse / Annette's Diner / Earl of Sandwich</div>
+    <div class="stop-desc">ראו בטאב הטיול (ימים 4-6) - יש כמה אופציות טובות בתוך הכפר, מפירוט מלא לפי יום. ⚠️ Annette's Diner בשיפוץ ואמור להיפתח ברבעון הראשון של 2027 (בלי תאריך), ו-Rainforest Café נסגר לצמיתות - לבדוק מה פתוח לפני הנסיעה.</div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-name">🍕 Queen Italian (Serris, ליד דיסני)</div>
+    <div class="stop-desc">פיצרייה נאפוליטנית אמיתית, מחוץ לכפר הדיסני - מומלצת ע"י מקומיים ומשפחות ישראליות שביקרו. אופציה טובה לערב "זול וטעים" בלי להישאר בתוך דיסני וילג.</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Queen+Italian+Serris" target="_blank">📍 מפה</a>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-name">🥖 כריכים עצמאיים - מאפיות Serris/Val d'Europe</div>
+    <div class="stop-desc">כמה משפחות ציינו שהאוכל בתוך הפארקים יקר ולא משהו מיוחד - כדאי לקנות באגטים/גבינות/נקניקים במאפייה הקרובה למלון ולהכין כריכים, במיוחד לארוחות צהריים בתוך הפארק.</div>
+  </div>
+
+</div>
+
+<!-- ===================== יום גשם ===================== -->
+<div class="main-panel" id="panel-rain">
+
+  <div class="day-note">
+    🌧️ סוף מרץ בפריז יכול להיות גשום וקריר (13-14° ביום, 4-5° בלילה). כדאי לארוז מעילי גשם/מטריות ולדעת אופציות פנימיות מראש.
+    <br><br>🔗 תחזית עדכנית: <a href="https://www.meteofrance.com/previsions-meteo-france/paris/75000" target="_blank">Météo-France - פריז</a> · <a href="https://www.accuweather.com/en/fr/paris/623/weather-forecast/623" target="_blank">AccuWeather - פריז</a>
+  </div>
+
+  <div class="stop">
+    <div class="stop-name">מוזיאון הלובר</div>
+    <div class="stop-desc">ענק ופנימי לגמרי - יום גשם מושלם.<br>🚇 קו 14 לתחנת Pyramides או קו 1 לתחנת Palais Royal–Musée du Louvre.</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Louvre+Museum+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-name">Galeries Lafayette</div>
+    <div class="stop-desc">הכיפה הזכוכית המפורסמת, קניות, ותצפית פנימית על פריז.<br>🚇 תחנות קרובות: Chaussée d'Antin (מטרו 7 ו-9), RER A - Auber.</div>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Galeries+Lafayette+Haussmann+Paris" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Adagio+Paris+Bercy+Village&amp;destination=Galeries+Lafayette+Haussmann+Paris&amp;travelmode=transit" target="_blank">🚇 מהמלון בתחבורה ציבורית</a>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-name">ביורודיסני - אטרקציות פנימיות</div>
+    <div class="stop-desc">הפארקים לא נסגרים בגשם, אבל רוב האטרקציות הגדולות (Frozen Ever After, Ratatouille, Star Wars) פנימיות לגמרי.</div>
+  </div>
+
+</div>
+
+<!-- ===================== אופציות נוספות ===================== -->
+<div class="main-panel" id="panel-extras">
+
+  <div class="day-note">
+    💡 אלו תוספות אפשריות - לא חלק קבוע מהמסלול, לבחור אם רוצים ואיפה לשבץ.
+  </div>
+
+  <div class="cat-title">🏰 חלופה ליום ורסאי</div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">⭐ חלופה איכותית לוורסאי</span>
+    <h3>ארמון פונטנבלו (Château de Fontainebleau)</h3>
+    <ul>
+      <li>ארמון מלכותי אמיתי, בשימוש רציף 800+ שנה ע"י 34 מלכים ו-2 קיסרים (כולל נפוליאון) - עתיק יותר מוורסאי</li>
+      <li><b>הרבה פחות עמוס</b> - אותה רמת פאר והיסטוריה, בלי הקהל הענק. טוב יותר אם רוצים בילוי רגוע ולא "מלכודת תיירים"</li>
+      <li>שעות: אפריל-ספטמבר 09:30-18:00, אוקטובר-מרץ 09:30-17:00. <b>סגור בימי שלישי</b> (בשונה מוורסאי שסגור בימי שני)</li>
+      <li>סביב הארמון: יער פונטנבלו הענק - טיולים, טיפוס סלעים, אופניים, וכפר Barbizon הציורי לידו</li>
+      <li>הגעה: רכבת מ-Gare de Lyon לתחנת Fontainebleau-Avon (כ-40-50 דק'), משם אוטובוס קו 1 לארמון</li>
+      <li>מחיר: דומה לוורסאי בערך, ילדים מתחת 18 בד"כ חינם/מוזל</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Chateau+de+Fontainebleau" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.chateaudefontainebleau.fr/en/" target="_blank">🎟️ אתר רשמי</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🛍️ La Vallée Village (עיר הבגדים ליד דיסני)</h3>
+    <ul>
+      <li>קניון אאוטלט עם מותגים בהנחה + פרימארק</li>
+      <li>תחנה אחת לפני Chessy ברכבת RER A - קל לשלב בדרך לדיסני או בדרך חזרה</li>
+      <li>🍦 <b>Amorino Gelato</b> בתוך הקניון - גלידה מוגשת בצורת פרח, מומלצת ע"י כמה משפחות שביקרו</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=La+Vallee+Village+Paris" target="_blank">📍 מפה</a>
+    </div>
+  </div>
+
+  <div class="cat-title">♿ נגישות - כרטיס Priority לבעלי תעודת נכה</div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">⭐ רלוונטי למשפחה</span>
+    <h3>🦽 הטבות למחזיקי תעודת נכה בדיסנילנד פריז</h3>
+    <ul>
+      <li>זכאות: אישור נכות <b>מקורי ופיזי (לא דיגיטלי)</b> מהרשימה שמוצגת בטופס הבקשה לפי מדינה, יחד עם תעודה מזהה</li>
+      <li><b>הנחה 25%</b> בכרטיסי כניסה, בהזמנות נפרדות של עד 2 כרטיסים (בעל הכרטיס + מלווה). הכרטיסים שלנו כבר הוזמנו (ראו "הערות חשובות" בטאב טיול)</li>
+      <li><b>כרטיס Priority</b> - גישה מועדפת (לא מיידית) למתקנים, מופעים, מפגשי דמויות וקופות; לפי מידע ממשפחות שביקרו: עד 4 מלווים במתקנים ובמופעים סגורים, ועד 2 במופעי חוץ (לא אומת מול דיסני)</li>
+      <li>מפגשי דמויות - אפשר לקבל חלון זמן ללא תור (רק כשאין תור וירטואלי למפגש)</li>
+      <li>טופס בקשה לכרטיס Priority ממלאים באתר הרשמי <b>עד חודש לפני הביקור (סביב 21.2.27)</b>: מציינים תאריך, עונים על שאלות עצמאות, מעלים תמונת פספורט דיגיטלית לכל בעל כרטיס. הכרטיס תקף 6 ימים, ונדרשת בקשה נפרדת לכל אחד</li>
+      <li>איסוף: ביום הכניסה בקופות הכרטיסים של הפארק, עם האישור המקורי ותעודה מזהה (לפי האתר הרשמי). בלי אישור תקף משלמים את ההפרש עד מחיר כרטיס רגיל</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.disneylandparis.com/en-gb/guest-services/priority-card/" target="_blank">🎟️ טופס בקשה - אתר רשמי</a>
+    </div>
+  </div>
+
+  <div class="cat-title">🗼 אופציות נוספות לימי פריז</div>
+
+  <div class="hotel-card">
+    <h3>⚽ משחק כדורגל PSG - פארק דה פרנס</h3>
+    <ul>
+      <li><b>PSG נגד RC Strasbourg</b> - שבת 20.3.27 (יום ורסאי, יום 3) באצטדיון Parc des Princes</li>
+      <li>לפי אתר הכרטיסים הרשמי של PSG (נבדק 2.11.26): שעת הפתיחה <b>20:45</b>, מחזור 25 ב-Ligue 1, אך האתר מציין "Date to be confirmed" - התאריך והשעה עשויים להשתנות</li>
+      <li>מכירת כרטיסים פתוחה: מחירים שנראו לכרטיס (2.11.26): קטגוריה 12 - €82, קטגוריה 11 - €86, קטגוריה 8 - €108. תנאי ביטול והחזר אם המשחק יידחה - לא נבדקו</li>
+      <li>משחק שמסתיים כ-22:45 ביום שלפני הנסיעה לדיסנילנד (21.3) - לתכנן חזרה בלילה וצ'ק-אאוט בבוקר</li>
+      <li>אופציה למי שבא במקום/בנוסף לוורסאי - ליום של חובבי כדורגל. כרטיסים באתר הרשמי של המועדון</li>
+      <li>לחלופין - סיור באצטדיון (Parc des Princes Tour) גם בלי משחק, מתאים כל יום</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Parc+des+Princes" target="_blank">📍 מפה</a>
+      <a class="map-btn" href="https://www.psg.fr/billetterie" target="_blank">🎟️ כרטיסים</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🚌 Tootbus - אוטובוס תיור פתוח</h3>
+    <ul>
+      <li>אוטובוס דו-קומתי הופ-און הופ-אוף, דרך מצוינת לראות הרבה מפריז בלי לגרור ילדים בהליכות ארוכות</li>
+      <li>עובד טוב גם בגשם - לתפוס מקומות קדמיים בקומה העליונה המקורה, נהנים מהתצפית בלי להירטב</li>
+      <li>כמה קווים (סיטי, מונפרנאס, ורסאי) וכרטיס תקף 24/48 שעות עם כניסה חופשית ויציאה בכל תחנה</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.tootbus.com/en/paris" target="_blank">🎟️ אתר רשמי</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ מומלץ ליום גשום</span>
+    <h3>🕯️ Musée Grévin + La Tête dans les Nuages</h3>
+    <ul>
+      <li><b>Musée Grévin</b> - מוזיאון שעווה עם דמויות מוכרות, שחקני כדורגל ומפורסמים, כולל אזור הרפתקאות - מומלץ חם ע"י משפחות עם ילדים</li>
+      <li><b>La Tête dans les Nuages</b> - מתחם משחקי וידאו וארקייד ממוקם קרוב, שילוב טוב לאחה"צ של שניהם באותו יום</li>
+      <li>אופציה מצוינת ליום גשום או כהפסקה מהליכות - שניהם בלב פריז (סביב הבולווארים/גרנד בולווארים)</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Musee+Grevin+Paris" target="_blank">📍 מוזיאון השעווה</a>
+      <a class="map-btn" href="https://maps.google.com/?q=La+Tete+dans+les+Nuages+Paris" target="_blank">📍 הארקייד</a>
+      <a class="map-btn" href="https://www.grevin-paris.com/" target="_blank">🎟️ אתר רשמי</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ מומלץ חזק לילדים</span>
+    <h3>⛵ גני לוקסמבורג (Jardin du Luxembourg)</h3>
+    <ul>
+      <li>בריכה גדולה עם השכרת סירות מפרש עץ (5€ ל-30 דק')</li>
+      <li>גן שעשועים, קרוסלה עתיקה, רכיבה על פוני, תיאטרון בובות</li>
+      <li>כניסה לגן עצמו חינם, רק המתקנים בתשלום סמלי</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Jardin+du+Luxembourg" target="_blank">📍 מפה</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <span class="pick-tag">✓ מומלץ חזק לילדים</span>
+    <h3>🦁 Grande Galerie de l'Évolution (מוזיאון הטבע)</h3>
+    <ul>
+      <li>אולם ענק עם מאות חיות ממוחשות בגודל טבעי - נחשב מכה אצל ילדים</li>
+      <li>מחיר: מבוגר 12€, מתחת לגיל 26 חינם</li>
+      <li>פתוח כל השבוע חוץ מיום ג'</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://maps.google.com/?q=Grande+Galerie+de+l%27Evolution+Paris" target="_blank">📍 מפה</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🎡 Parc Astérix (לידיעה בלבד)</h3>
+    <ul>
+      <li>פארק שעשועים צרפתי (לא-דיסני) על בסיס אסטריקס ואובליקס</li>
+      <li>עם 3 ימי דיסני שכבר בתכנון, כנראה יהיה עומס מיותר - צוין רק כדי שתדעו שהוא קיים</li>
+    </ul>
+  </div>
+
+  <div class="hotel-card">
+    <h3>🎫 סוגי כרטיסים ליורודיסני - מה שקיים בשוק</h3>
+    <ul>
+      <li><b>יום אחד / פארק אחד</b> - הכי בסיסי</li>
+      <li><b>יום אחד / 2 פארקים</b> - כניסה גם ל-Disneyland Park וגם ל-Disney Adventure World באותו יום</li>
+      <li><b>Multi-Day (2-4 ימים)</b> - מתאים לנו</li>
+      <li><b>Premier Access</b> - כרטיס עם דילוג תורים. כמה משפחות שביקרו ציינו שזה משדרג את הביקור "בצורה שאי אפשר לדמיין" - שווה לשקול בחום, בטח עם ילדים שמתעייפים מהמתנות</li>
+      <li><b>כרטיסים משולבים</b> - יש שילובים עם הלובר, מגדל אייפל, שייט בסן, ורסאי</li>
+    </ul>
+    <div class="badge-row">
+      <a class="map-btn" href="https://www.disneylandparis.com/en-gb/tickets/" target="_blank">🎟️ כרטיסים - אתר רשמי</a>
+      <a class="map-btn" href="https://www.disneyland.org.il/" target="_blank">🔗 מדריך בעברית</a>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <h3>💬 טיפים כלליים ממשפחות ישראליות שביקרו</h3>
+    <ul>
+      <li>רגליים כואבות וסינוור בלתי נמנע - לקחת בחשבון נעליים נוחות, לא "בגד ים לבריכה בצהריים" כמו שאחת המשפחות תכננה באופטימיות 🙂</li>
+      <li>לקנות אביזרי דיסני קטנים מראש ב-AliExpress ולהפתיע את הילדים עם הם על המיטה ביום ההגעה - חוסך הרבה קניות מיותרות בתוך הפארק</li>
+      <li>להביא מים מהבית/למלא בבקבוק - בתוך הפארק הכל יקר</li>
+      <li>להוריד את אפליקציית דיסני הרשמית מראש ולהשתמש בה למעקב זמני המתנה ולוח מופעים - לא להסתמך עליה לניווט בתוך הפארק (כמה משפחות ציינו שהניווט שלה גרוע)</li>
+      <li>מדריכים חיצוניים (כמו Tipper) עזרו למשפחות אחרות להתמקד ולא "לפספס" - שווה לבדוק מדריך כזה קרוב למועד</li>
+      <li>אפשר לקבוע דרך האפליקציה חלון זמן למפגש עם מיקי מאוס בלי לעמוד בתור - משפחות שעשו את זה היו מרוצות</li>
+      <li>המצעד (Disney Stars on Parade) בDisneyland Park - לא לפספס, יפה מאוד</li>
+      <li>אם יש תקלה טכנית במתקן (קרה למשל ב-Pirates of the Caribbean) - לרוב נותנים "מילת קוד" לחזור בתור מקוצר באותו יום</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  לוח זמנים ומחירים ישתנו - לעדכן קרוב לתאריך הטיול
+</footer>
+
+<script>
+  document.querySelectorAll('.main-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.main-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.main).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
